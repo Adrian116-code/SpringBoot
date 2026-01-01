@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud de Pasantía</title>
+  <link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+	crossorigin="anonymous">
+</head>
+<body class="container mt-9">
+
+<h1 style="margin-bottom: 50px; text-align: center;">Solicitud de pasantía</h1>
+
+
+    <form method="post" action="/respuesta">
+
+      <input type="hidden" name="cod_alumno" value="N00332795">
+
+	  <input type="hidden" name="nom_alumno" value="De la Puente Adrian">
+
+      <div>
+        <label for="dni">
+			<strong>DNI:</strong>
+		</label>
+        <input type="text" id="dni" name="dni" placeholder="######## (8 dígitos)" maxlength="8" required>
+      </div>
+
+      <div>
+        <label for="facultad">
+			<strong>Facultad:</strong>
+		</label>
+        <select id="facultad" name="facultad" required>
+          <option value="">—- Seleccionar —-</option>
+          <option value="ingenieria">Ingeniería</option>
+          <option value="administracion">Administración</option>
+          <option value="derecho">Derecho</option>
+          <option value="salud">Ciencias de la Salud</option>
+        </select>
+      </div>
+
+      <div>
+        <label>
+			<strong>Sexo:</strong>
+		</label>
+        <input type="radio" id="masculino" name="sexo" value="M" required>
+        <label for="masculino">Masculino</label>
+        <input type="radio" id="femenino" name="sexo" value="F">
+        <label for="femenino">Femenino</label>
+      </div>
+
+      <div>
+        <label for="fechaNac">
+			<strong>Fecha Nac.:</strong>
+		</label>
+        <input type="date" id="fechaNac" name="fechaNac" required>
+      </div>
+
+      <div>
+        <label><strong>Áreas de interés para la pasantía:</strong></label><br>
+        <input type="checkbox" id="ti" name="area" value="Tecnologías de la Información">
+        <label for="ti">Tecnologías de la Información</label><br>
+
+        <input type="checkbox" id="industria" name="area" value="Industria Manufacturera">
+        <label for="industria">Industria Manufacturera</label><br>
+
+        <input type="checkbox" id="educacion" name="area" value="Educación">
+        <label for="educacion">Educación</label><br>
+
+        <input type="checkbox" id="medicina" name="area" value="Medicina">
+        <label for="medicina">Medicina</label><br>
+
+        <input type="checkbox" id="publico" name="area" value="Sector Público">
+        <label for="publico">Sector Público</label><br>
+
+        <input type="checkbox" id="servicios" name="area" value="Empresas de Servicios">
+        <label for="servicios">Empresas de Servicios</label>
+      </div>
+
+      <div>
+        <label for="promedio">
+			<strong>Promedio Ponderado:</strong>
+		</label>
+        <input type="number" id="promedio" name="promedio" step="0.01" min="0" max="20" placeholder="0 – 20" required>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-success">Enviar</button>
+        <button type="reset" class="btn btn-warning">Limpiar</button>
+      </div>
+    </form>
+    
+    <p th:if="${error != null}" th:text="${error}" style="color:red; font-weight:bold;"></p>
+   
+  </section>
+</body>
+</html>
